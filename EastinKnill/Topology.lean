@@ -24,8 +24,9 @@ open Matrix
 
 namespace EastinKnill
 
-/-- The unitary group of a finite-dimensional space is compact. -/
-instance compactSpace_unitaryGroup {n : Type*} [Fintype n] [DecidableEq n] :
+/-- The unitary group of a finite-dimensional space is compact. Scoped to this namespace, so it
+does not leak into other developments. -/
+scoped instance compactSpace_unitaryGroup {n : Type*} [Fintype n] [DecidableEq n] :
     CompactSpace (Matrix.unitaryGroup n ℂ) := by
   refine isCompact_iff_compactSpace.mp ?_
   refine IsCompact.of_isClosed_subset

@@ -14,7 +14,8 @@ public import EastinKnill
   vacuous. The three-qutrit code spanned by the "lines" `|c_a⟩ = Σ_j |j, j + a, j + 2a⟩`
   (`a ∈ ℤ/3`) detects every error on a single qutrit: two points of the lines that agree on two
   coordinates are equal, so `⟨c_a| E |c_b⟩ = δ_ab tr E` for `E` on one qutrit. It has dimension
-  three, and `qutrit_code_not_universal` applies `eastin_knill` to it.
+  three (only `2 ≤ P.rank` is proved, which is all the theorem needs), and
+  `qutrit_code_not_universal` applies `eastin_knill` to it.
 * The controls are named theorems whose axioms are checked with `#guard_msgs`.
 * The axiom audit would catch a `sorry`: the canary comes last.
 -/
@@ -131,7 +132,7 @@ lemma P_mulVec_c (a : Fin 3) : P *ᵥ c a = c a := by
     ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, smul_smul]
   norm_num
 
-/-- The qutrit code has dimension at least two (in fact three). -/
+/-- The qutrit code has dimension at least two. (It is three, but only this is proved.) -/
 theorem P_rank : 2 ≤ P.rank := by
   have hli : LinearIndependent ℂ ![c 0, c 1] := by
     refine LinearIndependent.pair_iff.mpr fun s t hst => ?_
