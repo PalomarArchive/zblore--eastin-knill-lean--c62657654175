@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EastinKnill.isLogical_iff",
+    "EastinKnill.finitely_many_logical_gates",
+    "EastinKnill.eastin_knill",
+    "EastinKnill.eastin_knill_transversal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

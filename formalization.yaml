@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Eastin-Knill theorem"
+  description: >-
+    A machine-checked proof of the Eastin-Knill theorem: a quantum code that detects every error
+    on a single subsystem has no universal set of transversal logical gates. The system has
+    finitely many sites of any finite dimensions; a code is an orthogonal projector P; it detects
+    single-site errors when P E P is a multiple of P for every operator E on one site; a
+    transversal gate is a tensor product of one unitary per site, and it is logical when it
+    commutes with P. Up to a scalar on the code there are only finitely many logical transversal
+    gates; if the code has dimension at least two they are not universal, since some logical
+    unitary stays a fixed distance from every logical transversal gate times every scalar. The
+    same holds for transversal gates across several code blocks (Eastin and Knill's Corollary 1).
+    The proof avoids Lie theory: near the identity a transversal gate is exp(i H) with H a sum of
+    single-site operators, error detection makes it act on the code as a scalar, so the gates
+    acting as scalars form an open subgroup of a compact group, which has finite index. A
+    three-qutrit code is constructed to show the hypotheses can be met.
+  authors:
+    - "Zayn Blore"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Zayn Blore"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["quant-ph"]
+  msc2020: ["81P73", "81P68", "22C05"]
+
+sources:
+  - title: "Restrictions on Transversal Encoded Quantum Gate Sets"
+    authors:
+      - "B. Eastin"
+      - "E. Knill"
+    id: "https://doi.org/10.1103/PhysRevLett.102.110502"
+    type: "paper"
+    location: "Phys. Rev. Lett. 102 (2009), 110502; arXiv:0811.4262."
+    relationship: "formalizes"
+    note: >-
+      Theorem 1 (a local-error-detecting code of dimension greater than one has no universal set
+      of logical unitary product operators) and Corollary 1 (the transversal case across code
+      blocks). Statement and proof structure were taken from the arXiv version (v2). The proof
+      here does not follow theirs after the error-detection step: they use Cartan's closed
+      subgroup theorem and the finitely many components of a compact Lie group; here the gates
+      acting as scalars form an open subgroup of a compact group. Their argument says the
+      identity component acts on the code with constant exactly one; a phase e^(i t) on every
+      site is transversal and acts on the code as a phase, so the finiteness is stated up to a
+      scalar. Non-universality is unaffected.
+    author_endorsement: "n/a"
+  - title: "Transversality versus Universality for Additive Quantum Codes"
+    authors:
+      - "B. Zeng"
+      - "A. Cross"
+      - "I. L. Chuang"
+    id: "https://arxiv.org/abs/0706.1382"
+    type: "paper"
+    location: "IEEE Trans. Inf. Theory 57 (2011), 6272-6284; arXiv:0706.1382."
+    relationship: "background"
+    note: >-
+      The earlier result for stabilizer codes on qubits, cited by Eastin and Knill. Not used in
+      the proof.
+    author_endorsement: "n/a"
+  - title: "Subsystem stabilizer codes cannot have a universal set of transversal gates for even one encoded qudit"
+    authors:
+      - "X. Chen"
+      - "H. Chung"
+      - "A. W. Cross"
+      - "B. Zeng"
+      - "I. L. Chuang"
+    id: "https://doi.org/10.1103/PhysRevA.78.012353"
+    type: "paper"
+    location: "Phys. Rev. A 78 (2008), 012353."
+    relationship: "background"
+    note: >-
+      The earlier result for (subsystem) stabilizer codes on qudits, cited by Eastin and Knill.
+      Not used in the proof.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/zblore/knill-laflamme-lean"
+    relationship: "other"
+    note: >-
+      The author's Lean proof of the Knill-Laflamme theorem (Palomar PALOMAR-2026-11-15-000005).
+      The error-detection hypothesis here is the Knill-Laflamme condition for single-site errors,
+      stated directly; no code is shared, and the Knill-Laflamme theorem itself is not used.
+  - id: "https://github.com/ShivaneDadi05/CMPSC_292C_Final"
+    relationship: "independent"
+    note: >-
+      A course project (November 2026) whose README mentions the Eastin-Knill theorem; its only
+      Lean file, pauli_foundations.lean, proves facts about Pauli matrices and contains no
+      statement of the theorem. No licence stated.
+  - id: "https://github.com/FawadHa1der/theorem-atlas/blob/28bb3f0955086675388e57bc3209f3f7f6eeff4d/CommonGround/Verification/TheoremAtlasQuantumStabilizerLaflammeFiveQubitSingletonNoCloningAndMacWilliamsBridge.lean"
+    relationship: "independent"
+    note: >-
+      eastin_knill_steane_transversal_clifford_closure_vs_single_qubit_logical_barrier: bit-level
+      checks by decide on the Steane, [[4,2,2]] and [[5,1,3]] codes, named after Eastin-Knill; not
+      a statement of the theorem.
+  - id: "https://github.com/dbccpage/19L57G1/blob/f7bc4af97ed616c9f03c791dc038ae65146bd9ff/research/p209b_clifford_symplectic/lean/CliffordSymplectic.lean"
+    relationship: "independent"
+    note: >-
+      eastin_knill_finite_quotient_obstruction: the group generated by two 2x2 matrices over F_2
+      stays in a six-element group; its docstring says no transversal-code semantics are present.
+
+status:
+  scope: >-
+    For a code on finitely many sites of any finite dimensions that detects every single-site
+    error: finitely many logical transversal gates up to a scalar on the code; non-universality
+    for codes of dimension at least two; the same for transversal gates across several code
+    blocks; and the equivalence of the two definitions of a logical gate (U P = P U and
+    P U P = U P). Not covered: approximate versions (approximate error correction, continuous
+    symmetries), subsystem codes, codes whose detection is not deterministic, and gates using
+    measurement or ancillas.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+  notes: >-
+    I drafted the Lean with Claude Code, on 25 November 2026. I chose the theorem, the statement
+    (sites of any finite dimension, finiteness up to a scalar, non-universality measured
+    entrywise, several code blocks) and the proof route through an open subgroup of a compact
+    group in place of Lie theory, and I checked the result.
+
+fidelity:
+  divergences: >-
+    Written directly in Mathlib. Operators are matrices indexed by the basis states of the
+    whole system, the functions assigning a basis state to each site. Eastin and Knill call a
+    unitary logical when P U P = U P; here it must commute with P, and isLogical_iff proves the
+    two agree for transversal unitaries. Universality is the ability to approximate every logical
+    unitary; the theorem gives a logical unitary V and an epsilon such that every logical
+    transversal gate times every complex scalar differs from V on the code in some matrix entry
+    by at least epsilon. Logical transversal gates are closed under products, so this covers
+    circuits of them too. The finiteness is up to a scalar on the code, for the reason given in
+    the source note.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The proof development has no sorry, admit or native_decide; the sorry in Challenge.lean is
+    Comparator's placeholder, and audit/Control.lean has one deliberate sorry, placed last, to
+    show that the axiom audit catches it. audit/Axioms.lean enforces with #guard_msgs that the
+    four theorems and the error-detection step use only propext, Classical.choice and Quot.sound.
+    audit/Control.lean builds the three-qutrit code spanned by the lines (j, j+a, j+2a), proves
+    that it is a code of dimension at least two detecting every single-qutrit error, and applies
+    the theorem to it, so the hypotheses can be met. Lake's comparator was run locally on
+    Windows, unsandboxed (--inadvisably-no-sandbox, with explicit paths to the nanoda and con-ron
+    binaries), on 25 November 2026: the statements match and con-ron (51,382 declarations),
+    nanoda and Lean's kernel accept the proof. An unsandboxed run is not the trusted check; the
+    sandboxed Linux run happens in CI after a push.
+
+alignment:
+  namespace: "EastinKnill"
+  statements:
+    - source: "Eastin-Knill, Theorem 1: a nontrivial local-error-detecting code has no universal set of logical unitary product operators"
+      lean: "EastinKnill.eastin_knill"
+      module: "Solution"
+      status: "proved"
+    - source: "Eastin-Knill, Corollary 1: the same for transversal gates across code blocks"
+      lean: "EastinKnill.eastin_knill_transversal"
+      module: "Solution"
+      status: "proved"
+    - source: "The logical transversal gates are finitely many, up to a scalar on the code (step of the proof)"
+      lean: "EastinKnill.finitely_many_logical_gates"
+      module: "Solution"
+      status: "proved"
+    - source: "Logical gate: P U P = U P, equivalently U P = P U for unitaries"
+      lean: "EastinKnill.isLogical_iff"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4 and Mathlib.
